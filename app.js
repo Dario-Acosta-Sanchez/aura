@@ -30,13 +30,81 @@ const LISTA = {
   infantil: ['Tous Baby', 'Burberry Baby'],
 };
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Notas olfativas (aproximadas, del perfume original) · t = tono del frasco: f fresco/transparente, l claro, a ámbar
+const NOTAS = {
+  'baccarat-rouge':        { f: 'Ámbar floral',      t: 'a', n: ['🌸 Jazmín', '🔥 Azafrán', '🍯 Ámbar'] },
+  'bianco-latte':          { f: 'Gourmand',          t: 'l', n: ['🥛 Leche', '🍮 Caramelo', '🍦 Vainilla'] },
+  'neroli-portofino':      { f: 'Cítrico',           t: 'f', n: ['🍋 Bergamota', '🌼 Neroli', '🌊 Brisa marina'] },
+  'yum-pistachio':         { f: 'Gourmand',          t: 'l', n: ['🥜 Pistacho', '🍦 Helado de vainilla', '🌰 Almendra'] },
+  'erba-pura':             { f: 'Afrutado',          t: 'l', n: ['🍑 Fruta jugosa', '🍊 Naranja siciliana', '🤍 Almizcle'] },
+  'lost-cherry':           { f: 'Afrutado dulce',    t: 'a', n: ['🍒 Cereza', '🥃 Licor', '🌰 Almendra amarga'] },
+  'maderas-intensas':      { f: 'Amaderado',         t: 'a', n: ['🪵 Oud', '🌲 Cedro', '🍂 Pachulí'] },
+  'one-million':           { f: 'Especiado',         t: 'a', n: ['🍊 Mandarina', '🌶️ Canela', '🧥 Cuero'] },
+  'essence-loewe':         { f: 'Amaderado fresco',  t: 'f', n: ['🍋 Cítricos', '🌿 Salvia', '🪵 Vetiver'] },
+  'pure-xs':               { f: 'Oriental',          t: 'a', n: ['🌶️ Jengibre', '🍦 Vainilla', '🧥 Cuero'] },
+  '7-loewe':               { f: 'Amaderado especiado', t: 'a', n: ['🍊 Naranja', '🌶️ Pimienta', '🕯️ Incienso'] },
+  'eros-versace':          { f: 'Fougère dulce',     t: 'l', n: ['🌿 Menta', '🍏 Manzana verde', '🍦 Vainilla'] },
+  'le-male-j-p-g':         { f: 'Oriental',          t: 'l', n: ['💜 Lavanda', '🌿 Menta', '🍦 Vainilla'] },
+  'boss-bottled':          { f: 'Amaderado',         t: 'a', n: ['🍎 Manzana', '🌶️ Canela', '🪵 Sándalo'] },
+  'acqua-di-gio':          { f: 'Acuático',          t: 'f', n: ['🌊 Notas marinas', '🍋 Bergamota', '🌿 Romero'] },
+  'invictus':              { f: 'Fresco',            t: 'f', n: ['🍊 Pomelo', '🌊 Brisa marina', '🌿 Laurel'] },
+  'angel-tm':              { f: 'Gourmand',          t: 'a', n: ['☕ Café', '🍮 Caramelo', '🍂 Pachulí'] },
+  'dolce-gabbana':         { f: 'Oriental',          t: 'a', n: ['🍂 Tabaco', '🍯 Ámbar', '🌶️ Especias'] },
+  'zadig-voltaire':        { f: 'Amaderado',         t: 'l', n: ['🍦 Vainilla', '🪵 Sándalo', '🕯️ Incienso'] },
+  'tobacco-vanille-tom-ford': { f: 'Oriental',       t: 'a', n: ['🍂 Tabaco', '🍦 Vainilla', '🍫 Cacao'] },
+  'sauvage-dior-elixir':   { f: 'Especiado',         t: 'a', n: ['🌶️ Canela', '💜 Lavanda', '🪵 Sándalo'] },
+  'armani-stronger-with-you': { f: 'Oriental',       t: 'a', n: ['🌰 Castaña', '🍦 Vainilla', '🌶️ Cardamomo'] },
+  'valentino-born-in-roma': { f: 'Amaderado',        t: 'l', n: ['🧂 Sal mineral', '🌿 Salvia', '🪵 Vetiver'] },
+  'aventus-creed':         { f: 'Afrutado',          t: 'f', n: ['🍍 Piña', '🍋 Bergamota', '🔥 Abedul ahumado'] },
+  'black-lacquer-tom-ford': { f: 'Amaderado',        t: 'a', n: ['🌶️ Pimienta', '🔥 Madera ahumada', '🕯️ Incienso'] },
+  'allure-chanel':         { f: 'Floral',            t: 'l', n: ['🍋 Cítricos', '🌸 Jazmín', '🍦 Vainilla'] },
+  'querlain-paris':        { f: 'Floral',            t: 'l', n: ['🌹 Rosa', '💜 Violeta', '🤍 Almizcle'] },
+  'omnia-coral-bvlgari':   { f: 'Floral afrutado',   t: 'l', n: ['🌺 Hibisco', '🍓 Bayas de goji', '🍋 Bergamota'] },
+  'omnia-cristal-bvlgari': { f: 'Floral fresco',     t: 'f', n: ['🌸 Flor de loto', '🍐 Pera', '🎋 Bambú'] },
+  'olympea-rabanne':       { f: 'Oriental',          t: 'l', n: ['🧂 Sal', '🍦 Vainilla', '🌸 Jazmín'] },
+  'zadig-voltaire-women':  { f: 'Oriental',          t: 'l', n: ['🍦 Vainilla', '🌰 Castaña', '🌸 Jazmín'] },
+  'flower-kenzo':          { f: 'Floral',            t: 'f', n: ['💜 Violeta', '🌹 Rosa', '🍦 Vainilla'] },
+  'euphoria-ck':           { f: 'Oriental',          t: 'a', n: ['🍑 Caqui', '🌺 Orquídea', '🪵 Maderas'] },
+  'lolita-lempicka':       { f: 'Gourmand',          t: 'l', n: ['🍬 Regaliz', '💜 Violeta', '🍪 Praliné'] },
+  'burberry-weekend':      { f: 'Floral fresco',     t: 'f', n: ['🍑 Melocotón', '🌸 Flores blancas', '🍃 Hojas verdes'] },
+  'good-girl-ch':          { f: 'Oriental',          t: 'a', n: ['🌸 Jazmín', '☕ Café', '🍫 Cacao'] },
+  'ch-212':                { f: 'Floral',            t: 'f', n: ['🌸 Gardenia', '🍊 Mandarina', '🤍 Almizcle'] },
+  'si-armani':             { f: 'Chipre',            t: 'a', n: ['🍇 Grosella negra', '🌹 Rosa', '🍦 Vainilla'] },
+  'happy-clinique':        { f: 'Cítrico',           t: 'f', n: ['🍊 Naranja', '🍋 Pomelo', '🌸 Flores'] },
+  'prada-paradoxe':        { f: 'Ámbar floral',      t: 'l', n: ['🍐 Pera', '🌼 Neroli', '🍯 Ámbar'] },
+  'lady-million':          { f: 'Floral dulce',      t: 'a', n: ['🍓 Frambuesa', '🌼 Azahar', '🍯 Miel'] },
+  'yara-rosa':             { f: 'Gourmand',          t: 'l', n: ['🌸 Orquídea', '🍊 Mandarina', '🍦 Vainilla'] },
+  'halloween-j-del-pozo':  { f: 'Floral',            t: 'l', n: ['💜 Violeta', '🌸 Magnolia', '🕯️ Mirra'] },
+  'narciso-rodriguez':     { f: 'Almizclado',        t: 'l', n: ['🤍 Almizcle', '🌹 Rosa', '🍑 Melocotón'] },
+  'poeme-lancome':         { f: 'Floral',            t: 'a', n: ['🌸 Amapola azul', '🌼 Mimosa', '🍦 Vainilla'] },
+  'angel-mugler':          { f: 'Gourmand',          t: 'a', n: ['🍬 Caramelo', '🍫 Chocolate', '🍂 Pachulí'] },
+  'coco-mademoiselle':     { f: 'Chipre',            t: 'l', n: ['🍊 Naranja', '🌹 Rosa', '🍂 Pachulí'] },
+  'my-way-armani':         { f: 'Floral',            t: 'f', n: ['🌼 Azahar', '🌸 Tuberosa', '🍦 Vainilla'] },
+  'j-adore-dior':          { f: 'Floral',            t: 'l', n: ['🌸 Jazmín', '🌹 Rosa', '🍐 Pera'] },
+  'sol-de-janeiro':        { f: 'Gourmand',          t: 'l', n: ['🥜 Pistacho', '🍮 Caramelo salado', '🍦 Vainilla'] },
+  'la-nuit-tresor-lancome': { f: 'Oriental',         t: 'a', n: ['🌹 Rosa negra', '🍐 Pera', '🍦 Vainilla'] },
+  'issey-miyake':          { f: 'Acuático',          t: 'f', n: ['🌊 Agua', '🍈 Melón', '🌸 Peonía'] },
+  'devotion-d-g':          { f: 'Gourmand',          t: 'l', n: ['🍋 Limón confitado', '🌼 Azahar', '🍦 Vainilla'] },
+  'light-blue-d-g':        { f: 'Cítrico',           t: 'f', n: ['🍋 Limón', '🍏 Manzana', '🌲 Cedro'] },
+  'chanel-n-5':            { f: 'Floral aldehídico', t: 'l', n: ['🌹 Rosa', '🌸 Jazmín', '✨ Aldehídos'] },
+  'jean-paul-g':           { f: 'Floral',            t: 'l', n: ['🌼 Azahar', '🌹 Rosa', '🍦 Vainilla'] },
+  'carolina-herrera':      { f: 'Floral',            t: 'a', n: ['🍑 Albaricoque', '🌸 Jazmín', '🍯 Miel'] },
+  'tous-baby':             { f: 'Suave',             t: 'f', n: ['🧸 Talco', '🌸 Flores suaves', '🍊 Mandarina'] },
+  'burberry-baby':         { f: 'Suave',             t: 'f', n: ['💜 Lavanda', '🍦 Vainilla', '🧸 Algodón'] },
+};
+const FRASCOS = { f: [6, 10, 9], l: [2, 3, 9], a: [1, 4, 5, 7, 8] };
+const GN = { unisex: 'Unisex', el: 'Él', ella: 'Ella', infantil: 'Infantil' };
 const PERFUMES = [];
+const usados = { f: 0, l: 0, a: 0 };
 for (const g of GRUPOS) {
   for (const n of LISTA[g.id]) {
     const id = slug(n);
     const ya = PERFUMES.find((p) => p.id === id);
     if (ya) { ya.g.push(g.id); continue; }
-    PERFUMES.push({ id, n, g: [g.id], img: `./img/perfume-${(PERFUMES.length % 10) + 1}.webp` });
+    const info = NOTAS[id] || { f: 'Fragancia', t: 'l', n: [] };
+    const fr = FRASCOS[info.t];
+    const img = `./img/perfume-${fr[usados[info.t]++ % fr.length]}.webp`;
+    PERFUMES.push({ id, n, g: [g.id], fam: info.f, notes: info.n, img });
   }
 }
 
@@ -56,24 +124,23 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /* ---------- Catálogo ---------- */
 function renderPerfumes() {
   const sizes = ML.map((m, i) => `<button class="sz${i === 1 ? ' on' : ''}" data-i="${i}" role="radio" aria-checked="${i === 1}" aria-label="${m.v}">${m.v.replace(' ml', '<span class="u"> ml</span>')}</button>`).join('');
-  const grupo = (g) => `
-    <section class="p-group" data-group="${g.id}">
-      <h3 class="p-gh">${g.n}</h3>
-      <ul class="p-list">
-        ${LISTA[g.id].map((n) => {
-          const p = PERFUMES.find((x) => x.id === slug(n));
-          return `<li class="card p-card p-row" data-id="${p.id}" data-n="${esc(slug(n).replace(/-/g, ' '))}">
-            <span class="p-n">${esc(n)}</span>
-            <span class="sizes" role="radiogroup" aria-label="Tamaño">${sizes}</span>
-            <span class="price">${eur(ML[1].p)}</span>
-            <button class="add" aria-label="Añadir ${esc(n)} a la bolsa">Añadir</button>
-          </li>`;
-        }).join('')}
-      </ul>
-    </section>`;
-  const G = Object.fromEntries(GRUPOS.map((g) => [g.id, g]));
-  $('#perfGrid').innerHTML = [['unisex', 'el'], ['ella', 'infantil']]
-    .map((col) => `<div class="p-col">${col.map((id) => grupo(G[id])).join('')}</div>`).join('');
+  $('#perfGrid').innerHTML = PERFUMES.map((p) => `
+    <article class="card p-card" data-id="${p.id}" data-g="${p.g.join(' ')}" data-q="${esc(slug(p.n + ' ' + p.fam + ' ' + p.notes.join(' ')).replace(/-/g, ' '))}">
+      <div class="p-img arch"><img src="${p.img}" alt="" loading="lazy"></div>
+      <div class="c-body">
+        <h3 class="c-name">${esc(p.n)}</h3>
+        <div class="c-meta">${esc(p.fam)} · ${p.g.map((g) => GN[g]).join(' / ')}</div>
+        <ul class="notes" aria-label="Notas">${p.notes.map((x) => {
+          const [e, ...w] = x.split(' ');
+          return `<li><span class="e" aria-hidden="true">${e}</span>${esc(w.join(' '))}</li>`;
+        }).join('')}</ul>
+        <div class="sizes" role="radiogroup" aria-label="Tamaño">${sizes}</div>
+        <div class="c-row">
+          <span class="price">${eur(ML[1].p)}</span>
+          <button class="add" aria-label="Añadir ${esc(p.n)} a la bolsa">Añadir</button>
+        </div>
+      </div>
+    </article>`).join('');
 }
 
 function renderModa() {
@@ -130,28 +197,30 @@ document.addEventListener('click', (e) => {
 });
 
 let filtro = 'todos';
+const PASO = 12;
+let limite = PASO;
 function filtrar() {
   const q = slug($('#perfSearch').value).replace(/-/g, ' ');
-  let total = 0;
-  document.querySelectorAll('.p-group').forEach((grp) => {
-    const okG = filtro === 'todos' || grp.dataset.group === filtro;
-    let n = 0;
-    grp.querySelectorAll('.p-row').forEach((row) => {
-      const show = okG && (!q || row.dataset.n.includes(q));
-      row.hidden = !show; if (show) n++;
-    });
-    grp.hidden = n === 0; total += n;
-  });
-  $('#perfEmpty').hidden = total > 0;
+  const cards = [...document.querySelectorAll('#perfGrid .p-card')];
+  const ok = cards.filter((c) => (filtro === 'todos' || c.dataset.g.split(' ').includes(filtro)) && (!q || c.dataset.q.includes(q)));
+  const max = q ? ok.length : limite;
+  cards.forEach((c) => { c.hidden = true; });
+  ok.forEach((c, i) => { c.hidden = i >= max; });
+  const rest = ok.length - Math.min(max, ok.length);
+  $('#perfMore').hidden = rest <= 0;
+  $('#perfMore').textContent = `Ver más perfumes (${rest})`;
+  $('#perfEmpty').hidden = ok.length > 0;
 }
 $('.chips').addEventListener('click', (e) => {
   const c = e.target.closest('.chip');
   if (!c) return;
   document.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b === c));
   filtro = c.dataset.f;
+  limite = PASO;
   filtrar();
 });
 $('#perfSearch').addEventListener('input', filtrar);
+$('#perfMore').addEventListener('click', () => { limite += PASO * 2; filtrar(); });
 
 /* ---------- Bolsa ---------- */
 let bag = [];
@@ -242,6 +311,7 @@ $('#waVisit').href = waLink('¡Hola, AURA! Quería hacer una consulta.');
 
 /* ---------- Arranque ---------- */
 renderPerfumes();
+filtrar();
 renderModa();
 renderBag();
 
