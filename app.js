@@ -10,20 +10,35 @@ const ML = [
   { v: '100 ml', p: 29 },
 ];
 
-const PERFUMES = [
-  { id: 'ambar-real',     n: 'Ámbar Real',      g: 'ella',   fam: 'Oriental',            notes: 'Ámbar, vainilla y pachulí.' },
-  { id: 'seda-dorada',    n: 'Seda Dorada',     g: 'ella',   fam: 'Floral',              notes: 'Jazmín, flor de naranjo y almizcle.' },
-  { id: 'rubi-nocturno',  n: 'Rubí Nocturno',   g: 'unisex', fam: 'Ámbar floral',        notes: 'Azafrán, cedro y ámbar gris.' },
-  { id: 'cuero-noble',    n: 'Cuero Noble',     g: 'el',     fam: 'Amaderado',           notes: 'Cuero, vetiver y tabaco rubio.' },
-  { id: 'miel-de-higo',   n: 'Miel de Higo',    g: 'ella',   fam: 'Gourmand',            notes: 'Higo, miel y haba tonka.' },
-  { id: 'brisa-blanca',   n: 'Brisa Blanca',    g: 'unisex', fam: 'Fresco',              notes: 'Bergamota, té blanco y almizcle limpio.' },
-  { id: 'canela-tabaco',  n: 'Canela y Tabaco', g: 'el',     fam: 'Oriental especiado',  notes: 'Canela, tabaco y cacao.' },
-  { id: 'te-negro',       n: 'Té Negro',        g: 'el',     fam: 'Especiado',           notes: 'Té ahumado, pimienta y madera.' },
-  { id: 'agua-azahar',    n: 'Agua de Azahar',  g: 'ella',   fam: 'Cítrico',             notes: 'Azahar, neroli y mandarina.' },
-  { id: 'almizcle-limpio',n: 'Almizcle Limpio', g: 'unisex', fam: 'Almizclado',          notes: 'Almizcle blanco, iris y algodón.' },
-].map((p, i) => ({ ...p, img: `./img/perfume-${i + 1}.webp` }));
-
-const GEN = { ella: 'Ella', el: 'Él', unisex: 'Unisex' };
+// Listado de perfumes a granel de AURA (equivalencias). g = grupos en los que sale.
+const GRUPOS = [
+  { id: 'unisex',   n: 'Unisex' },
+  { id: 'el',       n: 'Masculinas' },
+  { id: 'ella',     n: 'Femeninas' },
+  { id: 'infantil', n: 'Bebé / Infantil' },
+];
+const LISTA = {
+  unisex: ['Baccarat Rouge', 'Bianco Latte', 'Neroli Portofino', 'Yum Pistachio', 'Erba Pura', 'Lost Cherry', 'Maderas Intensas'],
+  el: ['One Million', 'Essence Loewe', 'Pure XS', '7 Loewe', 'Eros Versace', 'Le Male J.P.G.', 'Boss Bottled', 'Acqua di Giò', 'Invictus',
+    'Angel TM', 'Dolce & Gabbana', 'Zadig & Voltaire', 'Tobacco Vanille Tom Ford', 'Sauvage Dior Elixir', 'Armani Stronger With You',
+    'Valentino Born in Roma', 'Aventus Creed', 'Black Lacquer Tom Ford', 'Neroli Portofino'],
+  ella: ['Allure Chanel', 'Querlain Paris', 'Omnia Coral (Bvlgari)', 'Omnia Cristal (Bvlgari)', 'Olympéa Rabanne', 'Zadig & Voltaire Women',
+    'Flower Kenzo', 'Euphoria CK', 'Lolita Lempicka', 'Burberry Weekend', 'Good Girl CH', 'CH 212', 'Sì Armani', 'Happy Clinique',
+    'Prada Paradoxe', 'Lady Million', 'Essence Loewe', 'Yara Rosa', 'Halloween J. del Pozo', 'Narciso Rodriguez', 'Poême Lancôme',
+    'Angel Mugler', 'Coco Mademoiselle', 'My Way Armani', 'J’adore Dior', 'Sol de Janeiro', 'La Nuit Trésor Lancôme', 'Issey Miyake',
+    'Devotion D&G', 'Light Blue D&G', 'Chanel Nº 5', 'Jean Paul G.', 'Carolina Herrera'],
+  infantil: ['Tous Baby', 'Burberry Baby'],
+};
+const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const PERFUMES = [];
+for (const g of GRUPOS) {
+  for (const n of LISTA[g.id]) {
+    const id = slug(n);
+    const ya = PERFUMES.find((p) => p.id === id);
+    if (ya) { ya.g.push(g.id); continue; }
+    PERFUMES.push({ id, n, g: [g.id], img: `./img/perfume-${(PERFUMES.length % 10) + 1}.webp` });
+  }
+}
 
 const MODA = [
   { id: 'conjunto-topo',  n: 'Conjunto Topo',  d: 'Chaleco y pantalón ancho efecto piel.', p: 69.9, img: './img/moda-conjunto_topo.webp',
@@ -40,22 +55,25 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /* ---------- Catálogo ---------- */
 function renderPerfumes() {
-  $('#perfGrid').innerHTML = PERFUMES.map((p) => `
-    <article class="card p-card reveal" data-g="${p.g}" data-id="${p.id}">
-      <div class="p-img arch"><img src="${p.img}" alt="Frasco de ${esc(p.n)}" loading="lazy"></div>
-      <div class="c-body">
-        <h3 class="c-name">${esc(p.n)}</h3>
-        <div class="c-meta">${p.fam} · ${GEN[p.g]}</div>
-        <p class="c-notes">${esc(p.notes)}</p>
-        <div class="sizes" role="radiogroup" aria-label="Tamaño">
-          ${ML.map((m, i) => `<button class="sz${i === 1 ? ' on' : ''}" data-i="${i}" role="radio" aria-checked="${i === 1}" aria-label="${m.v}">${m.v.replace(' ml', '<span class="u"> ml</span>')}</button>`).join('')}
-        </div>
-        <div class="c-row">
-          <span class="price">${eur(ML[1].p)}</span>
-          <button class="add">Añadir</button>
-        </div>
-      </div>
-    </article>`).join('');
+  const sizes = ML.map((m, i) => `<button class="sz${i === 1 ? ' on' : ''}" data-i="${i}" role="radio" aria-checked="${i === 1}" aria-label="${m.v}">${m.v.replace(' ml', '<span class="u"> ml</span>')}</button>`).join('');
+  const grupo = (g) => `
+    <section class="p-group" data-group="${g.id}">
+      <h3 class="p-gh">${g.n}</h3>
+      <ul class="p-list">
+        ${LISTA[g.id].map((n) => {
+          const p = PERFUMES.find((x) => x.id === slug(n));
+          return `<li class="card p-card p-row" data-id="${p.id}" data-n="${esc(slug(n).replace(/-/g, ' '))}">
+            <span class="p-n">${esc(n)}</span>
+            <span class="sizes" role="radiogroup" aria-label="Tamaño">${sizes}</span>
+            <span class="price">${eur(ML[1].p)}</span>
+            <button class="add" aria-label="Añadir ${esc(n)} a la bolsa">Añadir</button>
+          </li>`;
+        }).join('')}
+      </ul>
+    </section>`;
+  const G = Object.fromEntries(GRUPOS.map((g) => [g.id, g]));
+  $('#perfGrid').innerHTML = [['unisex', 'el'], ['ella', 'infantil']]
+    .map((col) => `<div class="p-col">${col.map((id) => grupo(G[id])).join('')}</div>`).join('');
 }
 
 function renderModa() {
@@ -111,14 +129,29 @@ document.addEventListener('click', (e) => {
   }
 });
 
+let filtro = 'todos';
+function filtrar() {
+  const q = slug($('#perfSearch').value).replace(/-/g, ' ');
+  let total = 0;
+  document.querySelectorAll('.p-group').forEach((grp) => {
+    const okG = filtro === 'todos' || grp.dataset.group === filtro;
+    let n = 0;
+    grp.querySelectorAll('.p-row').forEach((row) => {
+      const show = okG && (!q || row.dataset.n.includes(q));
+      row.hidden = !show; if (show) n++;
+    });
+    grp.hidden = n === 0; total += n;
+  });
+  $('#perfEmpty').hidden = total > 0;
+}
 $('.chips').addEventListener('click', (e) => {
   const c = e.target.closest('.chip');
   if (!c) return;
   document.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b === c));
-  document.querySelectorAll('#perfGrid .card').forEach((card) => {
-    card.hidden = c.dataset.f !== 'todos' && card.dataset.g !== c.dataset.f;
-  });
+  filtro = c.dataset.f;
+  filtrar();
 });
+$('#perfSearch').addEventListener('input', filtrar);
 
 /* ---------- Bolsa ---------- */
 let bag = [];

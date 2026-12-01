@@ -82,15 +82,23 @@
     <div class="sec-head">
       <p class="eyebrow">La perfumería</p>
       <h2>Perfumes</h2>
-      <p class="sub">Elige tu fragancia y el tamaño. Te lo servimos en el momento.</p>
+      <p class="sub">Nuestro listado de perfumes a granel. Elige tu fragancia y el tamaño, y te lo servimos en el momento.</p>
     </div>
-    <div class="chips" role="tablist" aria-label="Filtrar perfumes">
-      <button class="chip on" data-f="todos">Todos</button>
-      <button class="chip" data-f="ella">Ella</button>
-      <button class="chip" data-f="el">Él</button>
-      <button class="chip" data-f="unisex">Unisex</button>
+    <div class="p-tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="perfSearch" type="search" placeholder="Busca tu perfume" autocomplete="off" aria-label="Buscar perfume">
+      </label>
+      <div class="chips" role="tablist" aria-label="Filtrar perfumes">
+        <button class="chip on" data-f="todos">Todos</button>
+        <button class="chip" data-f="unisex">Unisex</button>
+        <button class="chip" data-f="el">Masculinas</button>
+        <button class="chip" data-f="ella">Femeninas</button>
+        <button class="chip" data-f="infantil">Infantil</button>
+      </div>
     </div>
-    <div class="grid perf" id="perfGrid"></div>
+    <div class="perf-list" id="perfGrid"></div>
+    <p class="p-empty" id="perfEmpty" hidden>No encontramos ese perfume. Escríbenos por WhatsApp y te decimos si lo tenemos.</p>
   </section>
 
   <!-- CÓMO COMPRAR -->
