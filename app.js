@@ -188,6 +188,25 @@ function toast(msg) {
 
 $('#waVisit').href = waLink('¡Hola, AURA! Quería hacer una consulta.');
 
+/* ---------- Animación de entrada ---------- */
+(function intro() {
+  const el = document.getElementById('intro');
+  const root = document.documentElement;
+  if (!el || root.classList.contains('no-intro')) { el && el.remove(); return; }
+  let done = false;
+  const lift = () => {
+    if (done) return; done = true;
+    el.classList.add('up');
+    root.classList.add('intro-off');
+    root.classList.remove('intro-on');
+    setTimeout(() => el.remove(), 1100);
+  };
+  const t = setTimeout(lift, 3500);
+  const skip = () => { clearTimeout(t); lift(); };
+  el.addEventListener('click', skip);
+  document.addEventListener('keydown', skip, { once: true });
+})();
+
 /* ---------- Arranque ---------- */
 renderPerfumes();
 renderModa();
