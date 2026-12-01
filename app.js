@@ -1,0 +1,199 @@
+/* AURA · La brisa perfumada — catálogo, bolsa y pedido por WhatsApp.
+   DATOS DE EJEMPLO: nombres de perfume, precios y teléfono hay que cambiarlos por los reales. */
+
+// Número de WhatsApp con prefijo y sin espacios, p. ej. '34600000000'. Vacío = el cliente elige a quién enviarlo.
+const WA = '';
+
+const ML = [
+  { v: '30 ml', p: 12 },
+  { v: '50 ml', p: 18 },
+  { v: '100 ml', p: 29 },
+];
+
+const PERFUMES = [
+  { id: 'ambar-real',     n: 'Ámbar Real',      g: 'ella',   fam: 'Oriental',            notes: 'Ámbar, vainilla y pachulí.' },
+  { id: 'seda-dorada',    n: 'Seda Dorada',     g: 'ella',   fam: 'Floral',              notes: 'Jazmín, flor de naranjo y almizcle.' },
+  { id: 'rubi-nocturno',  n: 'Rubí Nocturno',   g: 'unisex', fam: 'Ámbar floral',        notes: 'Azafrán, cedro y ámbar gris.' },
+  { id: 'cuero-noble',    n: 'Cuero Noble',     g: 'el',     fam: 'Amaderado',           notes: 'Cuero, vetiver y tabaco rubio.' },
+  { id: 'miel-de-higo',   n: 'Miel de Higo',    g: 'ella',   fam: 'Gourmand',            notes: 'Higo, miel y haba tonka.' },
+  { id: 'brisa-blanca',   n: 'Brisa Blanca',    g: 'unisex', fam: 'Fresco',              notes: 'Bergamota, té blanco y almizcle limpio.' },
+  { id: 'canela-tabaco',  n: 'Canela y Tabaco', g: 'el',     fam: 'Oriental especiado',  notes: 'Canela, tabaco y cacao.' },
+  { id: 'te-negro',       n: 'Té Negro',        g: 'el',     fam: 'Especiado',           notes: 'Té ahumado, pimienta y madera.' },
+  { id: 'agua-azahar',    n: 'Agua de Azahar',  g: 'ella',   fam: 'Cítrico',             notes: 'Azahar, neroli y mandarina.' },
+  { id: 'almizcle-limpio',n: 'Almizcle Limpio', g: 'unisex', fam: 'Almizclado',          notes: 'Almizcle blanco, iris y algodón.' },
+].map((p, i) => ({ ...p, img: `./img/perfume-${i + 1}.webp` }));
+
+const GEN = { ella: 'Ella', el: 'Él', unisex: 'Unisex' };
+
+const MODA = [
+  { id: 'conjunto-topo',  n: 'Conjunto Topo',  d: 'Chaleco y pantalón ancho efecto piel.', p: 69.9, img: './img/moda-conjunto_topo.webp',
+    colors: [{ n: 'Topo', h: '#8a7a6a' }], sizes: ['S', 'M', 'L', 'XL'] },
+  { id: 'conjunto-denim', n: 'Conjunto Denim', d: 'Chaqueta corta con alamares y pantalón globo.', p: 79.9, img: './img/moda-conjunto_denim.webp',
+    colors: [{ n: 'Índigo', h: '#2c3e63' }], sizes: ['S', 'M', 'L', 'XL'] },
+  { id: 'body-encaje',    n: 'Body de Encaje', d: 'Body de encaje con copa y manga larga.', p: 29.9, img: './img/moda-body_encaje.webp',
+    colors: [{ n: 'Negro', h: '#141414' }, { n: 'Burdeos', h: '#7a1e2c' }, { n: 'Chocolate', h: '#4a2f22' }, { n: 'Blanco', h: '#f1ece2' }], sizes: ['S', 'M', 'L'] },
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const eur = (n) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Catálogo ---------- */
+function renderPerfumes() {
+  $('#perfGrid').innerHTML = PERFUMES.map((p) => `
+    <article class="card p-card reveal" data-g="${p.g}" data-id="${p.id}">
+      <div class="p-img arch"><img src="${p.img}" alt="Frasco de ${esc(p.n)}" loading="lazy"></div>
+      <div class="c-body">
+        <h3 class="c-name">${esc(p.n)}</h3>
+        <div class="c-meta">${p.fam} · ${GEN[p.g]}</div>
+        <p class="c-notes">${esc(p.notes)}</p>
+        <div class="sizes" role="radiogroup" aria-label="Tamaño">
+          ${ML.map((m, i) => `<button class="sz${i === 1 ? ' on' : ''}" data-i="${i}" role="radio" aria-checked="${i === 1}" aria-label="${m.v}">${m.v.replace(' ml', '<span class="u"> ml</span>')}</button>`).join('')}
+        </div>
+        <div class="c-row">
+          <span class="price">${eur(ML[1].p)}</span>
+          <button class="add">Añadir</button>
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+function renderModa() {
+  $('#modaGrid').innerHTML = MODA.map((m) => `
+    <article class="card m-card reveal" data-id="${m.id}">
+      <div class="m-img"><img src="${m.img}" alt="${esc(m.n)}" loading="lazy"></div>
+      <div class="c-body">
+        <h3 class="c-name">${esc(m.n)}</h3>
+        <p class="c-notes">${esc(m.d)}</p>
+        <div class="colors">
+          ${m.colors.map((c, i) => `<button class="dot${i === 0 ? ' on' : ''}" data-c="${i}" style="background:${c.h}" aria-label="${c.n}" title="${c.n}"></button>`).join('')}
+          <span class="cname">${m.colors[0].n}</span>
+        </div>
+        <div class="sizes" role="radiogroup" aria-label="Talla">
+          ${m.sizes.map((s, i) => `<button class="sz${i === 1 ? ' on' : ''}" data-i="${i}" role="radio" aria-checked="${i === 1}">${s}</button>`).join('')}
+        </div>
+        <div class="c-row">
+          <span class="price">${eur(m.p)}</span>
+          <button class="add">Añadir a la bolsa</button>
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+/* ---------- Interacción de tarjetas ---------- */
+document.addEventListener('click', (e) => {
+  const sz = e.target.closest('.sz');
+  if (sz) {
+    const card = sz.closest('.card');
+    card.querySelectorAll('.sz').forEach((b) => { b.classList.toggle('on', b === sz); b.setAttribute('aria-checked', b === sz); });
+    if (card.classList.contains('p-card')) $('.price', card).textContent = eur(ML[+sz.dataset.i].p);
+    return;
+  }
+  const dot = e.target.closest('.dot');
+  if (dot) {
+    const card = dot.closest('.card');
+    card.querySelectorAll('.dot').forEach((b) => b.classList.toggle('on', b === dot));
+    $('.cname', card).textContent = dot.getAttribute('aria-label');
+    return;
+  }
+  const add = e.target.closest('.add');
+  if (add) {
+    const card = add.closest('.card');
+    const i = +$('.sz.on', card).dataset.i;
+    if (card.classList.contains('p-card')) {
+      const p = PERFUMES.find((x) => x.id === card.dataset.id);
+      addToBag({ key: `${p.id}|${i}`, n: p.n, v: ML[i].v, p: ML[i].p, img: p.img });
+    } else {
+      const m = MODA.find((x) => x.id === card.dataset.id);
+      const c = $('.dot.on', card) ? m.colors[+$('.dot.on', card).dataset.c].n : '';
+      addToBag({ key: `${m.id}|${i}|${c}`, n: m.n, v: `Talla ${m.sizes[i]}${c ? ' · ' + c : ''}`, p: m.p, img: m.img });
+    }
+  }
+});
+
+$('.chips').addEventListener('click', (e) => {
+  const c = e.target.closest('.chip');
+  if (!c) return;
+  document.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b === c));
+  document.querySelectorAll('#perfGrid .card').forEach((card) => {
+    card.hidden = c.dataset.f !== 'todos' && card.dataset.g !== c.dataset.f;
+  });
+});
+
+/* ---------- Bolsa ---------- */
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('aura-bolsa')) || []; } catch { bag = []; }
+const save = () => { try { localStorage.setItem('aura-bolsa', JSON.stringify(bag)); } catch {} };
+
+function addToBag(item) {
+  const found = bag.find((x) => x.key === item.key);
+  if (found) found.q++; else bag.push({ ...item, q: 1 });
+  save(); renderBag();
+  toast(`${item.n} · ${item.v} añadido`);
+  const b = $('#bagBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+
+function waLink(text) {
+  return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+}
+
+function renderBag() {
+  const n = bag.reduce((a, x) => a + x.q, 0);
+  const tot = bag.reduce((a, x) => a + x.q * x.p, 0);
+  $('#bagN').textContent = n;
+  $('#bagN').classList.toggle('on', n > 0);
+  $('#bagTot').textContent = eur(tot);
+  $('#bagList').innerHTML = bag.length ? bag.map((x, i) => `
+    <li>
+      <img src="${x.img}" alt="">
+      <div>
+        <div class="n">${esc(x.n)}</div>
+        <div class="v">${esc(x.v)}</div>
+        <div class="qty"><button data-q="-1" data-i="${i}" aria-label="Quitar uno">−</button><span>${x.q}</span><button data-q="1" data-i="${i}" aria-label="Añadir uno">+</button></div>
+      </div>
+      <div class="pr">${eur(x.p * x.q)}</div>
+    </li>`).join('') : '<li class="empty">Tu bolsa está vacía.</li>';
+  const wa = $('#bagWa');
+  wa.setAttribute('aria-disabled', bag.length ? 'false' : 'true');
+  const lines = bag.map((x) => `• ${x.q} × ${x.n} (${x.v}) — ${eur(x.p * x.q)}`);
+  wa.href = waLink(`¡Hola, AURA! Me gustaría pedir:\n${lines.join('\n')}\nTotal: ${eur(tot)}`);
+}
+
+$('#bagList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-q]');
+  if (!b) return;
+  const x = bag[+b.dataset.i];
+  x.q += +b.dataset.q;
+  if (x.q <= 0) bag.splice(+b.dataset.i, 1);
+  save(); renderBag();
+});
+
+const openBag = (on) => {
+  $('#bag').classList.toggle('on', on);
+  $('#scrim').classList.toggle('on', on);
+  $('#bag').setAttribute('aria-hidden', !on);
+  if (on) $('#bagClose').focus();
+};
+$('#bagBtn').addEventListener('click', () => openBag(true));
+$('#bagClose').addEventListener('click', () => openBag(false));
+$('#scrim').addEventListener('click', () => openBag(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openBag(false); });
+
+let tt;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+$('#waVisit').href = waLink('¡Hola, AURA! Quería hacer una consulta.');
+
+/* ---------- Arranque ---------- */
+renderPerfumes();
+renderModa();
+renderBag();
+
+const io = 'IntersectionObserver' in window && new IntersectionObserver((es) => {
+  es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));

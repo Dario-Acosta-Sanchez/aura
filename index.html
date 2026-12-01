@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURA · La brisa perfumada</title>
+<meta name="description" content="Perfumes a granel en frascos de cristal tallado y moda que se queda contigo. Haz tu pedido por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Trirong:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="draft">Borrador · precios, nombres y contacto de ejemplo</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#inicio" aria-label="AURA, inicio">
+    <img src="./img/isotipo.svg" alt="" class="brand-iso" onerror="this.remove()">
+    <span class="brand-word">AURA</span>
+  </a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#moda">Moda</a>
+    <a href="#perfumes">Perfumes</a>
+    <a href="#comprar">Cómo comprar</a>
+  </nav>
+  <button class="bag-btn" id="bagBtn" aria-label="Abrir la bolsa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span class="bag-n" id="bagN">0</span>
+  </button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-txt">
+      <p class="eyebrow">Moda · Perfumería a granel</p>
+      <h1>La brisa<br><em>perfumada</em></h1>
+      <p class="lead">Prendas pensadas para quedarse contigo y fragancias de autor servidas en cristal tallado, a la medida que tú elijas.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#moda">Ver moda</a>
+        <a class="btn btn-line" href="#perfumes">Ver perfumes</a>
+      </div>
+    </div>
+    <figure class="hero-img arch">
+      <img src="./img/perfume-espejo.webp" alt="Tres frascos de perfume de cristal tallado frente a un espejo en arco" fetchpriority="high">
+    </figure>
+  </section>
+
+  <!-- MODA -->
+  <section class="sec light" id="moda">
+    <div class="sec-head">
+      <p class="eyebrow">La boutique</p>
+      <h2>Moda</h2>
+      <p class="sub">Conjuntos de temporada en tallas de la S a la XL. Nuevas prendas cada semana.</p>
+    </div>
+    <div class="grid moda" id="modaGrid"></div>
+  </section>
+
+  <!-- BANDA -->
+  <section class="band">
+    <img src="./img/perfumes-estanteria.webp" alt="Estantería iluminada con frascos de perfume" loading="lazy">
+    <div class="band-txt">
+      <p class="eyebrow">A tu medida</p>
+      <h2>30, 50 o 100 ml</h2>
+      <p>Trae tu frasco y te lo rellenamos.</p>
+    </div>
+  </section>
+
+  <!-- PERFUMES -->
+  <section class="sec dark" id="perfumes">
+    <div class="sec-head">
+      <p class="eyebrow">La perfumería</p>
+      <h2>Perfumes</h2>
+      <p class="sub">Elige tu fragancia y el tamaño. Te lo servimos en el momento.</p>
+    </div>
+    <div class="chips" role="tablist" aria-label="Filtrar perfumes">
+      <button class="chip on" data-f="todos">Todos</button>
+      <button class="chip" data-f="ella">Ella</button>
+      <button class="chip" data-f="el">Él</button>
+      <button class="chip" data-f="unisex">Unisex</button>
+    </div>
+    <div class="grid perf" id="perfGrid"></div>
+  </section>
+
+  <!-- CÓMO COMPRAR -->
+  <section class="sec how" id="comprar">
+    <div class="sec-head">
+      <p class="eyebrow">Sin complicaciones</p>
+      <h2>Cómo comprar</h2>
+    </div>
+    <ol class="steps">
+      <li><span>I</span><h3>Elige</h3><p>Añade a tu bolsa las prendas y los perfumes que te gusten.</p></li>
+      <li><span>II</span><h3>Envía</h3><p>Pulsa «Pedir por WhatsApp» y nos llega tu pedido ya escrito.</p></li>
+      <li><span>III</span><h3>Disfruta</h3><p>Lo recoges en la tienda o te lo enviamos a casa.</p></li>
+    </ol>
+  </section>
+
+  <!-- VISÍTANOS -->
+  <section class="sec visit" id="visita">
+    <figure class="visit-logo arch-line">
+      <img src="./img/logo-negro.svg" alt="AURA · La brisa perfumada" onerror="this.parentNode.classList.add('nologo');this.remove()">
+    </figure>
+    <div class="visit-txt">
+      <p class="eyebrow">La tienda</p>
+      <h2>Visítanos</h2>
+      <p class="pend">Dirección pendiente</p>
+      <p class="pend">Horario pendiente</p>
+      <p class="pend">Teléfono / WhatsApp pendiente</p>
+      <a class="btn btn-dark" id="waVisit" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="brand-word">AURA</span>
+  <p>La brisa perfumada</p>
+  <p class="small">© 2026 AURA · Web hecha por <a href="https://puntozerosl.es">PuntoZero</a></p>
+</footer>
+
+<!-- BOLSA -->
+<div class="scrim" id="scrim"></div>
+<aside class="bag" id="bag" aria-label="Tu bolsa" aria-hidden="true">
+  <div class="bag-head">
+    <h2>Tu bolsa</h2>
+    <button class="x" id="bagClose" aria-label="Cerrar">×</button>
+  </div>
+  <ul class="bag-list" id="bagList"></ul>
+  <div class="bag-foot">
+    <div class="tot"><span>Total</span><strong id="bagTot">0 €</strong></div>
+    <a class="btn btn-gold wide" id="bagWa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <p class="small">Te confirmamos disponibilidad y entrega por WhatsApp. No se paga nada en la web.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
